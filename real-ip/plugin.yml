@@ -1,0 +1,5 @@
+name: ZonelyRealIP
+main: tr.zonely.realip.ZonelyRealIP
+version: 1.0.0
+loadbefore: [AuthMe]
+description: Accept PROXY v1 from trusted Zonely Game WAF endpoints on standalone Spigot.

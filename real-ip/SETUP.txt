@@ -1,0 +1,73 @@
+Zonely Game WAF | Minecraft Java TCP
+
+Windows 10/11 uses Docker Desktop in Linux container mode. Linux uses Docker
+Engine and Compose v2. Use a dedicated host with a separate game backend.
+
+1. Edit setup.json before the first install.
+   site          Your website domain without www.
+   origin        Public IPv4 of the HTTPS web backend.
+   game_origin   Public IPv4 and TCP port of the Minecraft backend.
+                 Use the format 203.0.113.10:25566 with your actual public IP.
+                 Leave empty for web only. Do not point the gateway at itself.
+   game_port     Public game port on the gateway. Default 25565.
+   game_origins  Optional additional backends, for example
+                 {"sky":"203.0.113.11:25567","lobby":"203.0.113.12:25568"}.
+                 Replace example addresses with real public IP addresses.
+                 "main" is reserved for game_origin. All backends must use
+                 the same PROXY protocol setting. Keep the file private.
+2. Run Setup-Windows.cmd or bash setup-linux.sh. Use the address and secret
+   in panel.json to connect the external WAF in /admin/waf. Keep panel.json
+   and services.env private. Point play.your-domain at the gateway (DNS only).
+   Point each additional game subdomain at the same gateway address.
+   Use the subdomain shown in the panel. Select the public port in the client
+   if it is different from 25565. Use the gateway for the website too.
+3. Restrict the backend game port to the exact gateway egress IP BEFORE
+   enabling forwarding. Restrict any downstream server to its proxy. Do not
+   allow public access to a listener that trusts a PROXY header. This requires
+   a firewall on the backend. PROXY v1 does not authenticate the sender.
+4. Select exactly one receiver below and restart it. Then turn on IP forwarding
+   and Game WAF in the panel. Changes apply to new connections in about 2s.
+   Do not change online-mode as part of these steps.
+
+Server list
+  In External WAF, add up to eight subdomains on the same public TCP port.
+  Each maps to one of the backends in setup.json. Save after editing the
+  subdomain, target, icon, two MOTD lines or offline login message.
+  Use PNG icons and Minecraft formatting such as &6 and &l. By default the
+  gateway shows the custom MOTD only when the backend does not respond.
+  Enable the online override to replace the description and optional icon
+  while preserving real player counts and protocol information.
+  The graph tracks the per-minute peak of sampled TCP connections over
+  the last two hours. Graph history resets when the WAF API restarts.
+  Switching Game WAF off stops new connections through the gateway.
+
+BungeeCord
+  Set proxy_protocol: true on the gateway-facing listener and ip_forward: true
+  in BungeeCord config.yml. Set settings.bungeecord: true in the downstream
+  spigot.yml. Do not install the direct Spigot plugin behind BungeeCord.
+
+Standalone Paper with built-in HAProxy support
+  Set proxies.proxy-protocol: true in config/paper-global.yml. Do not install
+  the direct Spigot plugin. Only enable one PROXY decoder.
+
+Standalone Spigot (1.8.8 or 1.16.5)
+  Put ZonelyRealIP.jar in plugins. Create plugins/ZonelyRealIP/config.yml
+  before startup with the following two lines, using the gateway egress IP.
+  trusted-proxies:
+    - "203.0.113.20"
+  Leave settings.bungeecord off. Use a full restart. Check the plugin startup
+  log. Missing or invalid PROXY headers and untrusted peers are rejected.
+  Never install the plugin together with another PROXY decoder.
+
+Verification
+  Sign in from two different networks and use /authme getip PLAYER with
+  administrator permissions. Each should show its own public IP. Players sharing
+  a NAT may still have the same public address. Windows x64 uses a native TCP
+  listener to avoid Docker Desktop NAT. Reopen Zonely-Game-WAF.exe after a
+  reboot. Keep 127.0.0.1:18080 local. To stop the Windows gateway, end the
+  Zonely-Game-WAF process before stopping Docker. Linux runs it in Compose.
+  Upstream proxies can replace the client address. Use a direct DNS record.
+  Never trust arbitrary IP headers. Older AuthMe records are not rewritten.
+  The displayed session count is open TCP sessions, not authenticated players.
+  This gateway does not handle Bedrock/UDP. Configure DNS and confirm reachability
+  independently of the service health checks in the panel.

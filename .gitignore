@@ -1,0 +1,15 @@
+connection/
+*.env
+.env*
+panel.json
+compose.yaml
+Caddyfile
+livekit.yaml
+game.enabled
+node_modules/
+__pycache__/
+*.pem
+*.key
+*.log
+*.db
+*.sqlite

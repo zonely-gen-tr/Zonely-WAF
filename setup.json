@@ -1,0 +1,11 @@
+{
+  "format": 2,
+  "services": [
+    "waf"
+  ],
+  "site": "",
+  "origin": "",
+  "game_origin": "",
+  "game_port": 25565,
+  "game_origins": {}
+}

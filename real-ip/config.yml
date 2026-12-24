@@ -1,0 +1,4 @@
+# Replace this example with the exact outbound IP of your Game WAF.
+# Never list untrusted clients or an entire network.
+trusted-proxies:
+  - "192.0.2.1"
