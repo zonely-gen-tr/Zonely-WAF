@@ -33,9 +33,9 @@ if errorlevel 1 (
 )
 docker compose version || goto fail
 if not exist "sftp.enabled" goto ready
-if not defined SFTP_SHARE set /p "SFTP_SHARE=Full path to the shared .premium2\sftp folder: "
+if not defined SFTP_SHARE set /p "SFTP_SHARE=Full path to the shared sftp folder: "
 if not defined SFTP_SHARE goto fail
-powershell.exe -NoProfile -NonInteractive -Command "$path=[IO.Path]::GetFullPath($env:SFTP_SHARE); $parent=[IO.Directory]::GetParent($path); if ([IO.Path]::GetFileName($path) -ne 'sftp' -or !$parent.Exists) {exit 1}; if (![IO.Directory]::Exists($path)) {if ($parent.Name -ne '.premium2') {exit 1}; [void][IO.Directory]::CreateDirectory($path)}" || goto fail
+powershell.exe -NoProfile -NonInteractive -Command "$path=[IO.Path]::GetFullPath($env:SFTP_SHARE); $parent=[IO.Directory]::GetParent($path); if ([IO.Path]::GetFileName($path) -ne 'sftp' -or !$parent.Exists) {exit 1}; if (![IO.Directory]::Exists($path)) {if ($parent.Name -notmatch '^(\.[a-zA-Z0-9_-]+|zonely-private)$' -or ($parent.Attributes -band [IO.FileAttributes]::ReparsePoint)) {exit 1}; [void][IO.Directory]::CreateDirectory($path)}" || goto fail
 if not exist "connection" mkdir connection
 :ready
 echo [1/3] Preparing service settings...

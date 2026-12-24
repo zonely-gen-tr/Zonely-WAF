@@ -1,2 +1,2 @@
-5221e632dcb8479995111dcd97e86dbe4a71ee19805205ee513ecb7b470887bf  Zonely-WAF-Linux.zip
-2345cbcdcbf084061a76497bb4fcf3a2d8eeabb4f55dbcd4d9e1750f25ecec72  Zonely-WAF-Windows.zip
+0c70ca1760b491eb6243323bc4dfefd660630f33dc8eed371ee29edbe5ef14a9  Zonely-WAF-Linux.zip
+1ff7e5ab456d92a109f156e5af2ce16a42746059c68900e31f144141f8869e4a  Zonely-WAF-Windows.zip

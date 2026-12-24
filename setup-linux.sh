@@ -35,8 +35,8 @@ if ! command -v docker >/dev/null; then
   runroot systemctl enable --now docker
 fi
 if [[ -f sftp.enabled ]]; then
-  if [[ -z "${SFTP_SHARE:-}" ]]; then read -r -p 'Full path to the shared .premium2/sftp folder: ' SFTP_SHARE; fi
-  if [[ "$SFTP_SHARE" = /*/.premium2/sftp && ! -e "$SFTP_SHARE" && -d "${SFTP_SHARE%/*}" && ! -L "${SFTP_SHARE%/*}" ]]; then
+  if [[ -z "${SFTP_SHARE:-}" ]]; then read -r -p 'Full path to the shared sftp folder: ' SFTP_SHARE; fi
+  if [[ "$SFTP_SHARE" =~ ^/([^/]+/)*(\.[a-zA-Z0-9_-]+|zonely-private)/sftp$ && ! -e "$SFTP_SHARE" && -d "${SFTP_SHARE%/*}" && ! -L "${SFTP_SHARE%/*}" ]]; then
     mkdir -m 0750 -- "$SFTP_SHARE"
     if (( EUID == 0 )); then chown --reference="${SFTP_SHARE%/*}" -- "$SFTP_SHARE"; fi
   fi

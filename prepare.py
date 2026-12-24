@@ -347,7 +347,7 @@ def generate(
             ],
         )
     compose = {
-        "name": "premium2-" + site.replace(".", "-"),
+        "name": "zonely-" + site.replace(".", "-") + "-" + "-".join(sorted(features)),
         "services": services,
         "volumes": volumes,
     }
